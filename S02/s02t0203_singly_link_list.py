@@ -8,14 +8,14 @@ class SinglyLinkedList:
         self.head = None
         self.tail = None
         self.size = 0
-
-   #Busqueda de datos 
-    def search(self,data):
-     for value in self.head.iter():
-        if value.lower() == data.lower():
-            return value
-        return None     
-
+    
+    # Busqueda de datos en la lista
+    def search(self, data):
+        for value in self.head.iter():
+            if value.lower() == data.lower():
+                return value
+        return None    
+    
     # Metodo de insercion de Nodo en la lista
     def append(self, data):
         # Creo el nodo
@@ -76,7 +76,51 @@ class SinglyLinkedList:
         prev.next = new_node
         self.size += 1
 
-    def print_list(self):
+    #Borrando el primer elemento de la lista
+    def delete_first_node(self):
+        # Esta la lista vacia
+        if self.head is None:
+            print("Lista vacia, no se puede eliminar nodo")
+            return None
+        #La lista no esta vacia
+        deleted_data = self.head.data
+        self.head = self.head.next
+        # Quedo la lista vacia ahora?
+        if self.head is None:
+            self.tail = None
+        # Actualizando propiedad size 
+        self.size -= 1
+        # Retornamos el dato del nodo que borramos
+        return deleted_data
+
+    # Borrando el ultimo elemento de la lista
+    def delete_last_node(self):
+        # Si la lista esta vacia, no se puede borrar
+        if self.head is None:
+            print("Lista vacia no puedo eliminar ultimo nodo")
+            return None
+        # Si la lista tiene un solo elemento
+        if self.head.next is None:
+            delete_data = self.head.data
+            self.head = None
+            self.tail = None
+            self.size -= 1
+            return delete_data
+        # Cuando la lista tiene mas de un nodo
+        current = self.head
+        # Recorremos
+        while current.next.next:
+            current = current.next 
+        delete_data = current.next.data
+        current.next = None
+        self.tail = current
+        self.size -= 1
+        return delete_data    
+
+    # Eliminando un nodo por su valor
+    def delete_by_value():
+
+     def print_list(self):
         current = self.head
         while current:
             print(current.data)
@@ -93,22 +137,27 @@ def main():
     my_list.append("Sugar")
     my_list.append("Eggs")
 
+    # Borrando el primer nodo de la lista 
+    my_list.delete_first_node()
+
+
 # Imprimiendo lista
     my_list.print_list()
 
     print("\n--- Insertando daro intermedio")
 
     my_list.append_at_location("salt", 2)
+
     my_list.print_list()
 
-    # probando la funcion de busqueda
-    data_to_search = ["salt","pepper","Sugar"]
+    # Probando la funcion  de busqueda
+    data_to_search = ["salt","pepper", "sugar"]
     for data in data_to_search:
-        foud_value = my_list.search(data)
-        if foud_value:
-            print(f"se encontro la lista: {foud_value}")
+        found_value = my_list.search(data)
+        if found_value:
+            print(f" Se encontro en la lista: {found_value}")
         else:
-            print(f"elemento no encontrado: {data}")
+            print(f" Elemento no encontradoa: {data}")
 
 # Evaluo el valor de __name__
 if __name__ == "__main__":
